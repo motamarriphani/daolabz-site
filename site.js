@@ -14,6 +14,10 @@
       var d = new FormData(form), lines = [];
       d.forEach(function (v, k) { if (v) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v); });
       var subject = 'Website enquiry from ' + (d.get('business') || d.get('name'));
+      if (e.submitter && e.submitter.value === 'wa') {
+        window.open(form.dataset.wa + '?text=' + encodeURIComponent('Hi DaoLabz, I\'d like a quote.\n\n' + lines.join('\n')), '_blank', 'noopener');
+        return;
+      }
       location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     });
   }
